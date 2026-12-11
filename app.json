@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/app/app",
+    "pages/role/role",
+    "pages/login/login",
+    "pages/photo-home/photo-home",
+    "pages/photo-events/photo-events",
+    "pages/photo-event-edit/photo-event-edit",
+    "pages/photo-packages/photo-packages",
+    "pages/photo-notice/photo-notice",
+    "pages/photo-orders/photo-orders",
+    "pages/photo-questions/photo-questions",
+    "pages/profile/profile",
+    "pages/customer-home/customer-home",
+    "pages/book/book",
+    "pages/book-result/book-result",
+    "pages/customer-orders/customer-orders",
+    "pages/notice-view/notice-view"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F7F7F9",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,40 @@
+<view class="role-page">
+  <view class="hero">
+    <view class="hero-title">漫拍档</view>
+    <view class="hero-sub">{{checking ? '正在识别微信身份…' : '选择你的身份'}}</view>
+  </view>
+
+  <view wx:if="{{checking}}" class="checking">正在进入…</view>
+
+  <block wx:else>
+    <view wx:if="{{error}}" class="err-bar">
+      {{error}}
+      <view class="retry" bindtap="retry">重试</view>
+    </view>
+
+    <view class="role-list">
+      <view class="role-card" bindtap="chooseRole" data-role="photographer">
+        <view class="user-icon photo-icon">⌘</view>
+        <view class="role-info">
+          <view class="role-name">我是摄影</view>
+          <view class="role-desc">创建场次 · 开单码 · 套餐 · 订单</view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="role-card" bindtap="chooseRole" data-role="coser">
+        <view class="wx-avatar">
+          <view class="wx-head"></view>
+          <view class="wx-body"></view>
+        </view>
+        <view class="role-info">
+          <view class="role-name">我是 coser</view>
+          <view class="role-desc">找档期 · 填写信息 · 预约档期</view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="hint">身份只需选一次，之后自动进入</view>
+  </block>
+</view>

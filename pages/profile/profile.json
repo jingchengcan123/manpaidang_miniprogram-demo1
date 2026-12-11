@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "个人中心",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

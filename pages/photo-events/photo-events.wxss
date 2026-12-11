@@ -1,0 +1,46 @@
+.head { margin-bottom: 24rpx; }
+.add-btn {
+    font-size: 26rpx;
+    color: #fff;
+    background: #07c160;
+    padding: 14rpx 26rpx;
+    border-radius: 999rpx;
+}
+.event-card { padding: 28rpx; }
+.event-name { font-size: 32rpx; font-weight: 700; color: #191919; flex: 1; margin-right: 16rpx; }
+.event-date { font-size: 26rpx; color: #07c160; font-weight: 600; }
+.slots { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.slot {
+    background: #e8f8ee;
+    color: #07c160;
+    border-radius: 14rpx;
+    padding: 12rpx 18rpx;
+    font-size: 24rpx;
+    margin: 0 14rpx 12rpx 0;
+}
+.slot-cap { margin-left: 14rpx; color: #9a9a9a; }
+.actions { display: flex; }
+.act { font-size: 26rpx; color: #07c160; margin-left: 30rpx; }
+.act.del { color: #fa5151; }
+.share-act {
+    padding: 0;
+    margin: 0 0 0 30rpx;
+    background: transparent !important;
+    border: none !important;
+    font-size: 26rpx;
+    line-height: 1.5;
+    color: #07c160;
+}
+.share-act::after { border: none; }
+.code-box {
+    display: flex;
+    align-items: center;
+    margin-top: 20rpx;
+    padding: 18rpx 22rpx;
+    border-radius: 18rpx;
+    background: #e8f8ee;
+}
+.code-label { font-size: 24rpx; color: #888888; margin-right: 16rpx; }
+.code-value { flex: 1; font-size: 40rpx; font-weight: 800; letter-spacing: 4rpx; color: #07c160; }
+.code-copy { font-size: 24rpx; color: #fff; background: #07c160; padding: 10rpx 22rpx; border-radius: 999rpx; }
+.share-tip { font-size: 22rpx; color: #999999; margin-top: 18rpx; }

@@ -1,0 +1,28 @@
+.result-page { text-align: center; padding-top: 80rpx; }
+.success-icon {
+    width: 130rpx;
+    height: 130rpx;
+    border-radius: 50%;
+    background: #e6f7f4;
+    color: #07c160;
+    font-size: 72rpx;
+    line-height: 130rpx;
+    margin: 0 auto 28rpx;
+}
+.result-title { font-size: 42rpx; font-weight: 800; color: #191919; }
+.result-sub { font-size: 26rpx; color: #9a94aa; margin-top: 12rpx; margin-bottom: 40rpx; }
+.card { text-align: left; }
+.line { margin-bottom: 18rpx; font-size: 28rpx; }
+.total { font-size: 34rpx; font-weight: 700; color: #fa5151; }
+.deposit { font-size: 34rpx; font-weight: 800; color: #07c160; }
+.tip {
+    font-size: 24rpx;
+    color: #8b859b;
+    background: #fff8e8;
+    border-radius: 16rpx;
+    padding: 20rpx;
+    margin: 20rpx 0 36rpx;
+    line-height: 1.7;
+    text-align: left;
+}
+button { height: 92rpx; line-height: 92rpx; }

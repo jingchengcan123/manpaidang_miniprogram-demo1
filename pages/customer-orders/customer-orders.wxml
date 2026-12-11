@@ -1,0 +1,45 @@
+<view class="page">
+  <top-bar title="我的预约" subtitle="当前账号提交的预约记录" />
+
+  <view class="section-title">我的预约</view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="card empty">
+    <text class="em-icon">▤</text>
+    <view>还没有预约，去首页找档期吧</view>
+    <view class="empty-btn" bindtap="goHome">去找档期</view>
+  </view>
+
+  <view class="swipe-wrap" wx:for="{{list}}" wx:key="id">
+    <view wx:if="{{item.status === 'cancelled'}}" class="swipe-del" data-id="{{item.id}}" catchtap="deleteCancelledOrder">删除</view>
+    <view class="card order-card swipe-content {{swipeId === item.id ? 'swiped' : ''}}" data-id="{{item.id}}" data-cancelled="{{item.status === 'cancelled'}}" bindtouchstart="onSwipeStart" bindtouchmove="onSwipeMove" bindtouchend="onSwipeEnd">
+    <view class="between">
+      <view class="order-title">{{item.event_name}}</view>
+      <view class="status" style="color:{{item.statusColor}};background:{{item.statusBg}}">{{item.statusLabel}}</view>
+    </view>
+    <view class="info-line"><text class="info-k">时段</text><text class="info-v">{{item.slot}}</text></view>
+    <view class="info-line"><text class="info-k">CN</text><text class="info-v">{{item.cn}}</text></view>
+    <view class="info-line"><text class="info-k">角色</text><text class="info-v">{{item.character_name}}</text></view>
+    <view class="info-line"><text class="info-k">套餐</text><text class="info-v">{{item.package_name}} · {{item.shoot_type}}</text></view>
+    <view class="answer-toggle" wx:if="{{item.answerList.length > 0}}" data-id="{{item.id}}" bindtap="toggleAnswers">
+      {{item.answerToggleText}}
+    </view>
+    <view wx:if="{{item.answersOpen}}" class="answer-box">
+      <view class="answer-line" wx:for="{{item.answerList}}" wx:for-item="answer" wx:key="label">
+        <view class="answer-q">{{answer.label}}</view>
+        <view class="answer-a">{{answer.value}}</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <view class="amounts">
+        <view>总价 <text class="amt">¥{{item.totalText}}</text></view>
+        <view class="muted" style="margin-top:6rpx">定金 ¥{{item.depositText}}</view>
+      </view>
+      <text class="muted" style="font-size:22rpx">{{item.timeText}}</text>
+    </view>
+    </view>
+  </view>
+
+  <tab-bar current="orders" role="coser" />
+</view>

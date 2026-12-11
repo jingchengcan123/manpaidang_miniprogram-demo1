@@ -1,0 +1,57 @@
+<view class="page">
+  <top-bar title="{{id ? '编辑场次' : '新建场次'}}" subtitle="保存后自动生成 6 位开单码" />
+
+  <view wx:if="{{code}}" class="card code-preview">
+    <view class="between">
+      <view>
+        <view class="code-preview-label">本场开单码</view>
+        <view class="code-preview-value">{{code}}</view>
+      </view>
+      <view class="code-preview-tip">发给 coser 即可直接找到该档期</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">漫展名称<text class="req">*</text></view>
+      <input class="input" value="{{name}}" bindinput="onName" placeholder="例如：ABC 漫展 · 上海站" maxlength="60" />
+    </view>
+    <view class="field">
+      <view class="field-label">举办日期<text class="req">*</text></view>
+      <picker mode="date" value="{{eventDate}}" bindchange="onDate">
+        <view class="picker {{eventDate ? '' : 'ph'}}">
+          <text>{{eventDate || '请选择日期'}}</text>
+          <text>▾</text>
+        </view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">备注（选填）</view>
+      <input class="input" value="{{remark}}" bindinput="onRemark" placeholder="地点、集合方式等" maxlength="120" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="between" style="margin-bottom:20rpx">
+      <view class="section-title" style="margin:0">可约时间段与名额</view>
+      <view class="add-slot" bindtap="addSlot">+ 添加</view>
+    </view>
+    <view wx:if="{{slots.length === 0}}" class="muted" style="padding:20rpx 0">还没有时间段，点击「添加」设置可约时间与名额</view>
+    <view class="slot-edit" wx:for="{{slots}}" wx:key="key">
+      <view class="field" style="margin-bottom:16rpx">
+        <view class="field-label">时段 {{index + 1}}</view>
+        <input class="input" data-index="{{index}}" value="{{item.time}}" bindinput="onSlotTime" placeholder="例如：10:00-12:00" />
+      </view>
+      <view class="between">
+        <view class="cap-wrap">
+          <text class="cap-label">空余名额</text>
+          <input class="cap-input" type="number" data-index="{{index}}" value="{{item.capacity}}" bindinput="onSlotCapacity" placeholder="名额" />
+          <text class="cap-label">人</text>
+        </view>
+        <text class="remove" data-index="{{index}}" bindtap="removeSlot">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存场次</button>
+</view>

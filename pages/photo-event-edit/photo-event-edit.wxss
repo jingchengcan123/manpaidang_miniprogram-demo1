@@ -1,0 +1,32 @@
+.add-slot {
+    font-size: 26rpx;
+    color: #07c160;
+    background: #e8f8ee;
+    padding: 12rpx 24rpx;
+    border-radius: 999rpx;
+}
+.slot-edit {
+    background: #fafafe;
+    border: 2rpx solid #eeeef6;
+    border-radius: 18rpx;
+    padding: 24rpx;
+    margin-bottom: 20rpx;
+}
+.cap-wrap { display: flex; align-items: center; }
+.cap-label { font-size: 26rpx; color: #666666; }
+.cap-input {
+    width: 130rpx;
+    text-align: center;
+    background: #fff;
+    border: 2rpx solid #e5e5e5;
+    border-radius: 12rpx;
+    padding: 12rpx;
+    margin: 0 14rpx;
+    font-size: 28rpx;
+}
+.remove { font-size: 26rpx; color: #fa5151; }
+.save-btn { margin-top: 20rpx; height: 92rpx; line-height: 92rpx; }
+.code-preview { background: #e8f8ee; }
+.code-preview-label { font-size: 24rpx; color: #888888; }
+.code-preview-value { font-size: 44rpx; font-weight: 800; letter-spacing: 4rpx; color: #07c160; margin-top: 8rpx; }
+.code-preview-tip { font-size: 22rpx; color: #8b85a8; max-width: 260rpx; text-align: right; }

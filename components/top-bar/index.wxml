@@ -1,0 +1,13 @@
+<view class="topbar">
+  <view class="back" bindtap="goBack" hover-class="back-hover">
+    <text class="back-arrow">‹</text>
+  </view>
+  <view class="title">{{title}}</view>
+  <view class="right" bindtap="goHome" hover-class="right-hover">
+    <view wx:if="{{isCoser}}" class="wx-avatar sm">
+      <view class="wx-head"></view>
+      <view class="wx-body"></view>
+    </view>
+    <text wx:else class="right-icon">⌂</text>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "修图套餐",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

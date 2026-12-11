@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "预约档期",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index"
+  }
+}

@@ -1,0 +1,49 @@
+<view class="page">
+  <top-bar title="漫展场次" subtitle="创建场次后自动生成开单码" />
+
+  <view class="between head">
+    <view class="section-title" style="margin:0">我的场次</view>
+    <view class="add-btn" bindtap="addEvent">+ 新建场次</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="card empty">
+    <text class="em-icon">◷</text>
+    <view>还没有场次，点击右上角新建</view>
+  </view>
+
+  <view class="card event-card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="event-name">{{item.name}}</view>
+      <view class="event-date">{{item.dateText}}</view>
+    </view>
+
+    <view class="code-box" wx:if="{{item.code}}">
+      <view class="code-label">开单码</view>
+      <view class="code-value">{{item.code}}</view>
+      <view class="code-copy" data-code="{{item.code}}" bindtap="copyCode">复制</view>
+    </view>
+
+    <view class="slots" wx:if="{{item.slots.length > 0}}">
+      <view class="slot" wx:for="{{item.slots}}" wx:for-item="slot" wx:key="time">
+        <text>{{slot.time}}</text>
+        <text class="slot-cap">余 {{slot.remain}}</text>
+      </view>
+    </view>
+    <view wx:else class="muted" style="margin-top:16rpx">未设置可约时段</view>
+
+    <view class="divider"></view>
+    <view class="between">
+      <text class="muted">已预约 {{item.bookedCount}} 单</text>
+      <view class="actions">
+        <button class="act share-act" open-type="share" data-code="{{item.code}}" data-name="{{item.name}}">转发</button>
+        <text class="act" bindtap="editEvent" data-id="{{item.id}}">编辑</text>
+        <text class="act del" bindtap="deleteEvent" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+      </view>
+    </view>
+    <view class="share-tip">把开单码或转发卡片发给 coser，对方即可直接填写预约</view>
+  </view>
+
+  <tab-bar current="events" role="photographer" />
+</view>

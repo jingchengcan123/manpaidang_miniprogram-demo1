@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "全部订单",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

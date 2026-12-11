@@ -1,0 +1,69 @@
+<view class="page">
+  <top-bar title="自定义问题" subtitle="coser 下单时需要回答" />
+
+  <view class="section-title">问题列表</view>
+  <view class="tip">例如：你想要的拍摄风格？是否有同行伙伴？这些问题会显示在下单表单中。</view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="card empty">
+    <text class="em-icon">?</text>
+    <view>还没有问题，点击下方添加</view>
+  </view>
+
+  <view class="card q-card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="q-title">{{index + 1}}、{{item.label}}</view>
+      <view class="q-kind">{{item.kind === 'choice' ? '选择' : '填空'}}</view>
+    </view>
+    <view wx:if="{{item.optionList.length > 0}}" class="muted q-options">选项：{{item.optionText}}</view>
+    <view class="divider"></view>
+    <view class="between">
+      <view class="muted">
+        <text wx:if="{{item.required}}" class="tag">必填</text>
+        <text wx:if="{{!item.enabled}}" class="tag off">已停用</text>
+      </view>
+      <view class="actions">
+        <text class="act" bindtap="editQ" data-item="{{item}}">编辑</text>
+        <text class="act del" bindtap="deleteQ" data-id="{{item.id}}" data-label="{{item.label}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card add-card" bindtap="showAdd">
+    <view class="add-plus">+</view>
+    <view>添加问题</view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">{{editingId ? '编辑问题' : '新增问题'}}</view>
+    <view class="field">
+      <view class="field-label">问题内容<text class="req">*</text></view>
+      <input class="input" value="{{form.label}}" bindinput="onLabel" placeholder="例如：你偏好的拍摄风格？" maxlength="80" />
+    </view>
+    <view class="field">
+      <view class="field-label">回答方式</view>
+      <view class="chips">
+        <view class="chip {{form.kind === 'text' ? 'active' : ''}}" data-kind="text" bindtap="onKind">填空</view>
+        <view class="chip {{form.kind === 'choice' ? 'active' : ''}}" data-kind="choice" bindtap="onKind">选择</view>
+      </view>
+    </view>
+    <view class="field" wx:if="{{form.kind === 'choice'}}">
+      <view class="field-label">选项（用逗号分隔）</view>
+      <input class="input" value="{{form.options}}" bindinput="onOptions" placeholder="例如：甜系,暗黑,古风" maxlength="200" />
+    </view>
+    <view class="field">
+      <view class="field-label">是否必填</view>
+      <view class="chips">
+        <view class="chip {{form.required ? 'active' : ''}}" data-key="required" bindtap="toggleFlag">必填</view>
+        <view class="chip {{form.enabled ? 'active' : ''}}" data-key="enabled" bindtap="toggleFlag">启用</view>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="cancel" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="saveQ" loading="{{saving}}" disabled="{{saving}}">保存</button>
+    </view>
+  </view>
+</view>

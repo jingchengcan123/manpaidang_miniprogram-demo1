@@ -1,0 +1,35 @@
+.tip { font-size: 24rpx; color: #9893a8; margin: -6rpx 0 24rpx; line-height: 1.6; }
+.pkg-card { padding: 28rpx; }
+.pkg-name { font-size: 32rpx; font-weight: 700; color: #191919; }
+.pkg-price { font-size: 36rpx; font-weight: 800; color: #07c160; }
+.pkg-desc { margin-top: 12rpx; }
+.actions { display: flex; }
+.act { font-size: 26rpx; color: #07c160; margin-left: 30rpx; }
+.act.del { color: #fa5151; }
+.add-card {
+    text-align: center;
+    color: #07c160;
+    font-size: 28rpx;
+    padding: 30rpx;
+    border: 2rpx dashed #cfc9f5;
+    
+}
+.add-plus { font-size: 44rpx; line-height: 1; margin-bottom: 8rpx; }
+
+.mask {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+    background: rgba(20, 18, 32, 0.5);
+    display: flex; align-items: flex-end;
+    z-index: 100;
+}
+.modal {
+    width: 100%;
+    background: #fff;
+    border-radius: 32rpx 32rpx 0 0;
+    padding: 40rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+.modal-title { font-size: 34rpx; font-weight: 700; margin-bottom: 30rpx; }
+.modal-actions { display: flex; gap: 20rpx; margin-top: 10rpx; }
+.modal-actions button { flex: 1; height: 88rpx; line-height: 88rpx; }
+.cancel { background: #f5f5f5; color: #666666; border: none; }

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "摄影工作台",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

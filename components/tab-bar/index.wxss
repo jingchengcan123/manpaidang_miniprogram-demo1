@@ -1,0 +1,61 @@
+/* 微信原生风格底部导航：白底、细分割线、选中绿、无卡片无角标 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  height: 100rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  background: #ffffff;
+  border-top: 1rpx solid #ececec;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tab-hover { background: #f7f7f7; }
+
+.tab-icon {
+  height: 52rpx;
+  font-size: 44rpx;
+  color: #8e8e93;
+  line-height: 52rpx;
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+}
+.tab-label {
+  font-size: 20rpx;
+  color: #8e8e93;
+  line-height: 1.2;
+  margin-top: 2rpx;
+}
+
+.tab.active .tab-icon { color: #07c160; }
+.tab.active .tab-label { color: #07c160; }
+
+/* 我的：微信默认头像人形，选中变绿 */
+.person { position: relative; width: 48rpx; height: 52rpx; }
+.person-head {
+  position: absolute;
+  top: 4rpx;
+  left: 13rpx;
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+.person-body {
+  position: absolute;
+  bottom: 0;
+  left: 3rpx;
+  width: 42rpx;
+  height: 26rpx;
+  border-radius: 21rpx 21rpx 6rpx 6rpx;
+  background: #8e8e93;
+}
+.tab.active .person-head, .tab.active .person-body { background: #07c160; }

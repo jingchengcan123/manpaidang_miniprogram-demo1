@@ -1,0 +1,68 @@
+<view class="page">
+  <top-bar title="全部订单" subtitle="按账号查看与管理订单" />
+
+  <view class="section-title">全部订单</view>
+  <view class="filters">
+    <view class="filter {{filter === 'all' ? 'active' : ''}}" data-key="all" bindtap="setFilter">全部</view>
+    <view class="filter {{filter === 'pending' ? 'active' : ''}}" data-key="pending" bindtap="setFilter">待确认</view>
+    <view class="filter {{filter === 'deposit_paid' ? 'active' : ''}}" data-key="deposit_paid" bindtap="setFilter">已交定金</view>
+    <view class="filter {{filter === 'completed' ? 'active' : ''}}" data-key="completed" bindtap="setFilter">已完成</view>
+  </view>
+
+  <view class="card export-card">
+    <view class="field">
+      <view class="field-label">导出场次时间表</view>
+      <picker mode="selector" range="{{exportNames}}" value="{{exportIndex}}" bindchange="onExportEvent">
+        <view class="picker {{exportIndex >= 0 ? '' : 'ph'}}">
+          <text>{{exportIndex >= 0 ? exportNames[exportIndex] : '请选择场次'}}</text>
+          <text>▾</text>
+        </view>
+      </picker>
+    </view>
+    <button class="export-btn" bindtap="exportSchedule" loading="{{exporting}}" disabled="{{exporting}}">生成图片并保存到相册</button>
+    <view class="export-tip">图片按「时间 · CN · 角色名」三列生成，保存到手机相册。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="card empty">
+    <text class="em-icon">🧾</text>
+    <view>暂无订单</view>
+  </view>
+
+  <view class="card order-card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="order-title">{{item.cn}} <text class="muted">/ {{item.character_name}}</text></view>
+      <view class="status" style="color:{{item.statusColor}};background:{{item.statusBg}}">{{item.statusLabel}}</view>
+    </view>
+    <view class="info-line"><text class="info-k">场次</text><text class="info-v">{{item.event_name}}</text></view>
+    <view class="info-line"><text class="info-k">时段</text><text class="info-v">{{item.slot}}</text></view>
+    <view class="info-line"><text class="info-k">套餐</text><text class="info-v">{{item.package_name}} · {{item.shoot_type}}</text></view>
+    <view wx:if="{{item.remark}}" class="info-line"><text class="info-k">备注</text><text class="info-v">{{item.remark}}</text></view>
+    <view wx:if="{{item.answerList.length > 0}}" class="answer-toggle" data-id="{{item.id}}" bindtap="toggleAnswers">
+      {{item.answerToggleText}}
+    </view>
+    <view wx:if="{{item.answersOpen}}" class="answer-box">
+      <view class="answer-line" wx:for="{{item.answerList}}" wx:for-item="answer" wx:key="label">
+        <view class="answer-q">{{answer.label}}</view>
+        <view class="answer-a">{{answer.value}}</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <view class="amounts">
+        <view>总价 <text class="amt">¥{{item.totalText}}</text></view>
+        <view class="muted" style="margin-top:6rpx">定金 ¥{{item.depositText}}</view>
+      </view>
+      <view class="status-actions">
+        <view wx:if="{{item.status !== 'pending'}}" class="s-btn" data-id="{{item.id}}" data-status="pending" bindtap="changeStatus">待确认</view>
+        <view wx:if="{{item.status !== 'deposit_paid'}}" class="s-btn s-teal" data-id="{{item.id}}" data-status="deposit_paid" data-deposit="{{item.depositText}}" bindtap="changeStatus">已交定金</view>
+        <view wx:if="{{item.status !== 'completed'}}" class="s-btn s-gray" data-id="{{item.id}}" data-status="completed" bindtap="changeStatus">完成</view>
+      </view>
+    </view>
+    <view class="muted" style="margin-top:16rpx;font-size:22rpx">下单时间：{{item.timeText}}</view>
+  </view>
+
+  <canvas canvas-id="scheduleCanvas" style="width:750px;height:3200px;position:fixed;left:-9999px;top:0;"></canvas>
+  <tab-bar current="orders" role="photographer" />
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "编辑场次",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index"
+  }
+}

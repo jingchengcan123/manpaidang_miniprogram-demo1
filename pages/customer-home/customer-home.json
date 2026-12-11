@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "找摄影 · 约漫展",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

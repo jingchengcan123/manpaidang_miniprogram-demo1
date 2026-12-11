@@ -1,0 +1,126 @@
+<view class="page form-page">
+  <top-bar title="预约档期" />
+
+  <!-- 基本信息 -->
+  <view class="section-title">基本信息</view>
+  <view class="card">
+    <view class="field">
+      <view class="field-label">CN<text class="req">*</text></view>
+      <view class="field-body">
+        <input class="input" value="{{cn}}" bindinput="onCN" placeholder="请填写你的圈名 / CN" maxlength="40" />
+      </view>
+    </view>
+    <view class="field">
+      <view class="field-label">角色名<text class="req">*</text></view>
+      <view class="field-body">
+        <input class="input" value="{{character}}" bindinput="onCharacter" placeholder="例如：初音未来 · 雪初音" maxlength="60" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择档期 -->
+  <view class="section-title">选择档期</view>
+  <view class="card">
+    <picker mode="selector" range="{{eventNames}}" value="{{eventIndex}}" bindchange="onEventChange">
+      <view class="field">
+        <view class="field-label">漫展场次<text class="req">*</text></view>
+        <view class="field-body row" style="justify-content:flex-end">
+          <text class="{{eventIndex >= 0 ? '' : 'ph'}}">{{eventIndex >= 0 ? eventNames[eventIndex] : '请选择场次'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </picker>
+    <view wx:if="{{slots.length > 0}}" class="field-block">
+      <view class="block-label">预约时间<text class="req">*</text></view>
+      <view class="choice-grid">
+        <view class="choice-cell {{slotIndex === index ? 'active' : ''}} {{slot.remain <= 0 ? 'disabled' : ''}}"
+              wx:for="{{slots}}" wx:key="time" data-index="{{index}}" bindtap="onSlotTap">
+          {{slot.time}}
+          <text wx:if="{{slot.remain <= 0}}" class="cell-note full">已满</text>
+          <text wx:else class="cell-note remain">余 {{slot.remain}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{eventIndex >= 0}}" class="ph-block">该场次暂未设置可约时段</view>
+  </view>
+
+  <!-- 拍摄偏好 -->
+  <view class="section-title">拍摄偏好</view>
+  <view class="card">
+    <view class="field-block">
+      <view class="block-label">修图套餐<text class="req">*</text></view>
+      <view class="choice-grid">
+        <view class="choice-cell {{packageIndex === index ? 'active' : ''}}"
+              wx:for="{{packages}}" wx:key="id" data-index="{{index}}" bindtap="onPackageTap">
+          {{item.name}}
+          <text class="cell-note price">¥{{item.priceText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="field-block">
+      <view class="block-label">拍摄类型<text class="req">*</text></view>
+      <view class="choice-grid">
+        <view class="choice-cell {{shootType === item ? 'active' : ''}}"
+              wx:for="{{shootTypes}}" wx:key="*this" data-value="{{item}}" bindtap="onShootTypeTap">{{item}}</view>
+      </view>
+      <view wx:if="{{shootType === '自行填写'}}" class="inline-input">
+        <input class="input" value="{{shootCustom}}" bindinput="onShootCustom" placeholder="请填写拍摄类型" maxlength="30" />
+      </view>
+    </view>
+    <view class="field">
+      <view class="field-label">备注</view>
+      <view class="field-body">
+        <input class="input" value="{{remark}}" bindinput="onRemark" placeholder="选填，想拍的风格等" maxlength="200" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 须知放在问题上方 -->
+  <view class="notice-check" bindtap="toggleAgree">
+    <view class="checkbox {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</view>
+    <view class="notice-text">我已阅读并同意 <text class="link" catchtap="openNotice">《预约须知》</text></view>
+  </view>
+
+  <!-- 摄影提问 -->
+  <block wx:if="{{questionList.length > 0}}">
+    <view class="section-title">摄影想问你的问题</view>
+    <view class="card">
+      <view wx:for="{{questionList}}" wx:key="id" class="question-item {{index === 0 ? '' : 'q-border'}}">
+        <view class="block-label">{{index + 1}}、{{item.label}}<text wx:if="{{item.required}}" class="req">*</text></view>
+        <input wx:if="{{item.kind === 'text'}}" class="input q-input" value="{{item.value}}" data-index="{{index}}" bindinput="onAnswerInput" placeholder="请填写" maxlength="200" />
+        <view wx:else class="choice-grid">
+          <view class="choice-cell {{item.value === option ? 'active' : ''}}" wx:for="{{item.optionList}}" wx:for-item="option" wx:key="*this"
+                data-index="{{index}}" data-value="{{option}}" bindtap="onAnswerChoice">{{option}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 费用 -->
+  <view class="section-title">费用</view>
+  <view class="card">
+    <view class="between price-row"><text class="muted">套餐单价</text><text>¥{{unitPriceText}}</text></view>
+    <view class="between price-row"><text>订单总价</text><text class="total">¥{{totalText}}</text></view>
+    <view class="between price-row"><text class="muted">应付定金（50%）· 微信转账</text><text class="deposit">¥{{depositText}}</text></view>
+  </view>
+
+  <view class="submit-wrap">
+    <button class="btn-primary submit-btn" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">提交预约</button>
+  </view>
+</view>
+
+<!-- 须知确认弹层 -->
+<view class="mask" wx:if="{{showNotice}}" bindtap="closeNotice">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">预约须知</view>
+    <scroll-view scroll-y class="modal-body">
+      <view wx:if="{{noticeContent}}" class="notice-content"><text class="notice-line" wx:for="{{noticeLines}}" wx:key="index">{{item}}</text></view>
+      <view wx:else class="notice-content">暂无须知内容</view>
+      <image class="notice-img" wx:for="{{noticeImages}}" wx:key="index" src="{{item}}" mode="widthFix" />
+    </scroll-view>
+    <view class="modal-actions">
+      <button class="cancel" bindtap="closeNotice">返回修改</button>
+      <button class="btn-primary" bindtap="confirmNotice">我已阅读并同意</button>
+    </view>
+  </view>
+</view>

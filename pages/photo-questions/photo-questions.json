@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "自定义问题",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index"
+  }
+}

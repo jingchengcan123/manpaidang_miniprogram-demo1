@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "提交成功",
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index"
+  }
+}

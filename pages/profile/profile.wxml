@@ -1,0 +1,49 @@
+<view class="page">
+  <top-bar title="我" />
+
+  <!-- 微信风格用户信息头部 -->
+  <view class="user-card">
+    <view wx:if="{{isPhoto}}" class="user-icon photo-icon">⌘</view>
+    <view wx:else class="wx-avatar lg">
+      <view class="wx-head"></view>
+      <view class="wx-body"></view>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{nickname || (isPhoto ? '摄影账号' : '微信用户')}}</view>
+      <view class="user-sub">{{isPhoto ? '摄影' : 'coser'}}</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+
+  <view class="section-title">我的资料</view>
+  <view class="card">
+    <view wx:if="{{isPhoto}}" class="info-row"><text class="info-label">身份</text><text class="info-value">摄影</text></view>
+    <view wx:if="{{!isPhoto}}" class="info-row">
+      <text class="info-label">我的 CN</text>
+      <input class="info-input" value="{{cn}}" bindinput="onCN" placeholder="填写你的 CN" maxlength="40" />
+    </view>
+    <view class="info-row"><text class="info-label">登录方式</text><text class="info-value">微信登录</text></view>
+  </view>
+  <view wx:if="{{!isPhoto}}" class="save-wrap">
+    <button class="save-btn" bindtap="saveCN" loading="{{saving}}">保存 CN</button>
+  </view>
+
+  <view class="section-title">功能</view>
+  <view class="links">
+    <block wx:if="{{isPhoto}}">
+      <view class="link" bindtap="go" data-url="/pages/photo-events/photo-events"><text>场次与开单码</text><text class="arrow">›</text></view>
+      <view class="link" bindtap="go" data-url="/pages/photo-packages/photo-packages"><text>修图套餐</text><text class="arrow">›</text></view>
+      <view class="link" bindtap="go" data-url="/pages/photo-notice/photo-notice"><text>预约须知</text><text class="arrow">›</text></view>
+      <view class="link" bindtap="go" data-url="/pages/photo-questions/photo-questions"><text>自定义问题</text><text class="arrow">›</text></view>
+      <view class="link" bindtap="go" data-url="/pages/photo-orders/photo-orders"><text>全部订单</text><text class="arrow">›</text></view>
+    </block>
+    <block wx:else>
+      <view class="link" bindtap="go" data-url="/pages/customer-orders/customer-orders"><text>我的预约</text><text class="arrow">›</text></view>
+      <view class="link" bindtap="go" data-url="/pages/notice-view/notice-view"><text>预约须知</text><text class="arrow">›</text></view>
+    </block>
+    <view class="link" bindtap="switchRole"><text>切换身份</text><text class="arrow">›</text></view>
+  </view>
+
+  <button class="logout" bindtap="logout">退出登录</button>
+  <tab-bar current="profile" role="{{role}}" />
+</view>

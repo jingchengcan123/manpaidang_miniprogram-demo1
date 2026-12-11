@@ -1,0 +1,80 @@
+.topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8rpx;
+}
+.greet { font-size: 40rpx; font-weight: 500; color: #191919; }
+.greet-sub { font-size: 24rpx; color: #888888; margin-top: 8rpx; }
+.switch {
+    font-size: 24rpx;
+    color: #576b95;
+    padding: 8rpx 0;
+}
+
+/* 微信风格统计：白底一行，数字用微信绿 */
+.stats {
+    display: flex;
+    background: #fff;
+    border-radius: 0;
+    padding: 28rpx 10rpx;
+    margin-bottom: 20rpx;
+}
+.stat { flex: 1; text-align: center; position: relative; }
+.stat + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 18%;
+    height: 64%;
+    width: 1rpx;
+    background: #ececec;
+}
+.stat-num { font-size: 44rpx; font-weight: 500; color: #07c160; line-height: 1; }
+.stat-warn { color: #fa5151; }
+.stat-label { font-size: 22rpx; color: #888888; margin-top: 12rpx; }
+
+/* 功能入口：微信九宫格列表 */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 20rpx;
+    background: #fff;
+}
+.menu-item {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding: 28rpx 32rpx;
+    box-sizing: border-box;
+    border-bottom: 1rpx solid #ececec;
+}
+.menu-item:nth-last-child(-n+2) { border-bottom: none; }
+.menu-item:nth-child(odd) { border-right: 1rpx solid #ececec; }
+.menu-item:active { background: #f7f7f7; }
+.menu-icon {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 8rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34rpx;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+    background: #e8f8ee;
+    color: #07c160;
+}
+.menu-name { font-size: 28rpx; font-weight: 500; color: #191919; }
+.menu-desc { font-size: 22rpx; color: #999999; margin-top: 6rpx; }
+.menu-text { min-width: 0; }
+
+.order-item { padding: 28rpx 32rpx; }
+.order-cn { font-size: 30rpx; font-weight: 500; color: #191919; }
+.status {
+    font-size: 22rpx;
+    padding: 6rpx 16rpx;
+    border-radius: 6rpx;
+}
+.order-meta { margin-top: 12rpx; }
+.order-bottom { margin-top: 16rpx; }
+.price { color: #fa5151; font-weight: 500; font-size: 28rpx; }

@@ -1,0 +1,11 @@
+<view class="tabbar">
+  <view class="tab {{current === item.key ? 'active' : ''}}"
+        wx:for="{{items}}" wx:key="key" data-item="{{item}}" bindtap="onTap" hover-class="tab-hover">
+    <view wx:if="{{item.key === 'profile'}}" class="person">
+      <view class="person-head"></view>
+      <view class="person-body"></view>
+    </view>
+    <text wx:else class="tab-icon">{{item.icon}}</text>
+    <text class="tab-label">{{item.label}}</text>
+  </view>
+</view>

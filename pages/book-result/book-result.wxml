@@ -1,0 +1,21 @@
+<view class="page result-page">
+  <top-bar title="提交成功" subtitle="预约信息已保存" />
+
+  <view class="success-icon">✓</view>
+  <view class="result-title">预约已提交</view>
+  <view class="result-sub">摄影确认后，微信转账定金即可预留位置</view>
+
+  <view class="card">
+    <view class="between line"><text class="muted">预约人</text><text>{{cn}}</text></view>
+    <view class="between line"><text class="muted">场次</text><text>{{event}}</text></view>
+    <view class="between line"><text class="muted">时段</text><text>{{slot}}</text></view>
+    <view class="divider"></view>
+    <view class="between line"><text>订单总价</text><text class="total">¥{{total}}</text></view>
+    <view class="between line"><text>应付定金</text><text class="deposit">¥{{deposit}}</text></view>
+  </view>
+
+  <view class="tip">请通过微信转账把定金发给摄影，摄影确认到账后会标记为「已交定金」，位置才算预留成功。小程序内不收款。</view>
+
+  <button class="btn-primary" bindtap="goOrders">查看我的预约</button>
+  <button class="btn-ghost" style="margin-top:20rpx" bindtap="goHome">返回首页</button>
+</view>

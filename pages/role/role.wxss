@@ -1,0 +1,94 @@
+.role-page {
+    min-height: 100vh;
+    padding: 0 0 60rpx;
+    box-sizing: border-box;
+    background: #ededed;
+}
+
+.hero {
+    padding: 120rpx 40rpx 70rpx;
+    text-align: center;
+    background: #fff;
+    margin-bottom: 24rpx;
+}
+.hero-title {
+    font-size: 56rpx;
+    font-weight: 500;
+    color: #191919;
+    line-height: 1.2;
+}
+.hero-sub {
+    margin-top: 18rpx;
+    font-size: 28rpx;
+    color: #888888;
+}
+
+.role-list { background: #fff; }
+.role-card {
+    display: flex;
+    align-items: center;
+    padding: 32rpx;
+    border-bottom: 1rpx solid #ececec;
+}
+.role-card:last-child { border-bottom: none; }
+.role-card:active { background: #f7f7f7; }
+
+/* 微信默认头像（coser） */
+.wx-avatar {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: #d8d8d8;
+    position: relative;
+    overflow: hidden;
+    margin-right: 28rpx;
+    flex-shrink: 0;
+}
+.wx-avatar .wx-head {
+    position: absolute;
+    width: 34rpx;
+    height: 34rpx;
+    border-radius: 50%;
+    background: #fff;
+    top: 20rpx;
+    left: 31rpx;
+}
+.wx-avatar .wx-body {
+    position: absolute;
+    width: 62rpx;
+    height: 36rpx;
+    border-radius: 31rpx 31rpx 0 0;
+    background: #fff;
+    bottom: 0;
+    left: 17rpx;
+}
+.user-icon.photo-icon {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: #e8f8ee;
+    color: #07c160;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52rpx;
+    margin-right: 28rpx;
+    flex-shrink: 0;
+}
+.role-info { flex: 1; }
+.role-name { font-size: 34rpx; font-weight: 500; color: #191919; }
+.role-desc { font-size: 24rpx; color: #888888; margin-top: 10rpx; }
+.arrow { font-size: 40rpx; color: #c8c8c8; margin-left: 10rpx; }
+
+.hint {
+    text-align: center;
+    font-size: 24rpx;
+    color: #a0a0a0;
+    margin-top: 48rpx;
+}
+.checking { text-align: center; color: #888888; font-size: 28rpx; padding: 60rpx 0; }
+.err-bar {
+    background: #fff; color: #fa5151; padding: 20rpx 32rpx;
+    font-size: 26rpx; margin-bottom: 20rpx;
+}
+.retry { display: inline-block; margin-left: 16rpx; text-decoration: underline; }

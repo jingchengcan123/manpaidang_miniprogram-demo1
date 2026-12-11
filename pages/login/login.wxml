@@ -1,0 +1,19 @@
+<view class="login-page">
+  <view class="login-header">
+    <view class="login-mark">漫拍档</view>
+    <view class="login-title">正在进入</view>
+    <view class="login-sub">正在识别微信身份，无需任何操作</view>
+  </view>
+
+  <view wx:if="{{checking}}" class="card checking">正在初始化账号…</view>
+
+  <view wx:else class="card login-card">
+    <view class="role-chip">
+      <text class="role-icon">{{roleIcon}}</text>
+      <text>当前身份：{{roleLabel}}</text>
+    </view>
+    <view wx:if="{{error}}" class="err-bar">{{error}}</view>
+    <button class="retry-btn" bindtap="retry">重试</button>
+    <view class="back" bindtap="backToRole">‹ 返回身份选择</view>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<view class="page">
+  <top-bar title="预约须知" subtitle="下单前请仔细阅读" />
+
+  <view class="notice-head">
+    <view class="notice-icon">▣</view>
+    <view>
+      <view class="notice-title">预约须知</view>
+      <view class="notice-sub">下单前请仔细阅读以下约定</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <block wx:else>
+    <view class="card" wx:for="{{sections}}" wx:for-item="sec" wx:for-index="si" wx:key="kind">
+      <view class="section-title">{{sec.label}}</view>
+      <view wx:if="{{sec.empty}}" class="content">暂无须知内容</view>
+      <block wx:else>
+        <view class="content"><text class="notice-line" wx:for="{{sec.lines}}" wx:for-item="line" wx:key="*this">{{line}}</text></view>
+        <image class="notice-img" wx:for="{{sec.images}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="widthFix" bindtap="previewImage" data-s="{{si}}" data-i="{{index}}" />
+      </block>
+    </view>
+  </block>
+
+  <tab-bar current="notice" role="coser" />
+</view>

@@ -1,0 +1,90 @@
+<view class="page">
+  <top-bar title="摄影工作台" />
+
+  <view class="topbar">
+    <view>
+      <view class="greet">工作台</view>
+      <view class="greet-sub">漫拍档 · 一站式接单管理</view>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stat">
+      <view class="stat-num">{{stats.events}}</view>
+      <view class="stat-label">漫展场次</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.packages}}</view>
+      <view class="stat-label">修图套餐</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.orders}}</view>
+      <view class="stat-label">全部订单</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num stat-warn">{{stats.pending}}</view>
+      <view class="stat-label">待确认</view>
+    </view>
+  </view>
+
+  <view class="section-title">功能管理</view>
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="go" data-url="/pages/photo-events/photo-events">
+      <view class="menu-icon">◷</view>
+      <view class="menu-text">
+        <view class="menu-name">场次排单</view>
+        <view class="menu-desc">开单码 · 时段与名额</view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="go" data-url="/pages/photo-packages/photo-packages">
+      <view class="menu-icon">¥</view>
+      <view class="menu-text">
+        <view class="menu-name">修图套餐</view>
+        <view class="menu-desc">调色 / 普修 / 精修</view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="go" data-url="/pages/photo-notice/photo-notice">
+      <view class="menu-icon">▣</view>
+      <view class="menu-text">
+        <view class="menu-name">预约须知</view>
+        <view class="menu-desc">文字与图片说明</view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="go" data-url="/pages/photo-orders/photo-orders">
+      <view class="menu-icon">▤</view>
+      <view class="menu-text">
+        <view class="menu-name">全部订单</view>
+        <view class="menu-desc">查看与管理状态</view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="go" data-url="/pages/photo-questions/photo-questions">
+      <view class="menu-icon">?</view>
+      <view class="menu-text">
+        <view class="menu-name">自定义问题</view>
+        <view class="menu-desc">下单前让 coser 回答</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">最近订单</view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{recent.length === 0}}" class="card empty">
+    <text class="em-icon">▤</text>
+    <view>还没有订单，创建场次并开始分享开单码吧</view>
+  </view>
+  <view wx:else>
+    <view class="card order-item" wx:for="{{recent}}" wx:key="id" bindtap="go" data-url="/pages/photo-orders/photo-orders">
+      <view class="between">
+        <view class="order-cn">{{item.cn}} · {{item.character_name}}</view>
+        <view class="status" style="color:{{item.statusColor}};background:{{item.statusBg}}">{{item.statusLabel}}</view>
+      </view>
+      <view class="muted order-meta">{{item.event_name}} · {{item.slot}} · {{item.package_name}}</view>
+      <view class="between order-bottom">
+        <text class="muted">{{item.timeText}}</text>
+        <text class="price">¥{{item.depositText}} 定金</text>
+      </view>
+    </view>
+  </view>
+
+  <tab-bar current="home" role="photographer" />
+</view>

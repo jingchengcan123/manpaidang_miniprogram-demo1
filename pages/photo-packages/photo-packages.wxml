@@ -1,0 +1,55 @@
+<view class="page">
+  <top-bar title="修图套餐" subtitle="调色 / 普修 / 精修" />
+
+  <view class="section-title">修图套餐</view>
+  <view class="tip">coser 下单时按所选套餐单价计算总价，定金为总价的 50%。</view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+
+  <view class="card pkg-card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="pkg-name">{{item.name}}</view>
+      <view class="pkg-price">¥{{item.priceText}}</view>
+    </view>
+    <view class="muted pkg-desc">{{item.description || '暂无说明'}}</view>
+    <view class="divider"></view>
+    <view class="between">
+      <text class="muted">定金 ¥{{item.depositText}}</text>
+      <view class="actions">
+        <text class="act" bindtap="editPkg" data-item="{{item}}">编辑</text>
+        <text class="act del" bindtap="deletePkg" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card add-card" bindtap="showAdd">
+    <view class="add-plus">+</view>
+    <view>添加套餐</view>
+  </view>
+
+  <tab-bar current="packages" role="photographer" />
+</view>
+
+<!-- 编辑弹层 -->
+<view class="mask" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">{{editingId ? '编辑套餐' : '新增套餐'}}</view>
+    <view class="field">
+      <view class="field-label">套餐名称<text class="req">*</text></view>
+      <input class="input" value="{{form.name}}" bindinput="onFormName" placeholder="例如：调色 / 普修 / 精修" />
+    </view>
+    <view class="field">
+      <view class="field-label">单价（元）<text class="req">*</text></view>
+      <input class="input" type="digit" value="{{form.price}}" bindinput="onFormPrice" placeholder="0" />
+    </view>
+    <view class="field">
+      <view class="field-label">套餐说明</view>
+      <input class="input" value="{{form.description}}" bindinput="onFormDesc" placeholder="选填" />
+    </view>
+    <view class="modal-actions">
+      <button class="cancel" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="savePkg" loading="{{saving}}" disabled="{{saving}}">保存</button>
+    </view>
+  </view>
+</view>

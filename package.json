@@ -1,0 +1,9 @@
+{
+  "name": "man-paidang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "漫拍档 · 漫展摄影 / 妆娘档期与预约管理微信小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655"
+  }
+}

@@ -1,0 +1,57 @@
+<view class="page">
+  <top-bar title="找摄影 · 约漫展" subtitle="输入开单码，直接找到摄影档期" />
+
+  <view class="search-box">
+    <input class="search-input" value="{{code}}" bindinput="onCode" placeholder="输入 6 位开单码" maxlength="6" />
+    <view class="search-btn" bindtap="searchCode">查找档期</view>
+  </view>
+  <view wx:if="{{searchError}}" class="err-bar">{{searchError}}</view>
+
+  <view class="quick-row">
+    <view class="quick" bindtap="goNotice">
+      <view class="quick-icon">▣</view>
+      <view>预约须知</view>
+    </view>
+    <view class="quick" bindtap="goOrders">
+      <view class="quick-icon">▤</view>
+      <view>我的预约</view>
+    </view>
+  </view>
+
+  <view wx:if="{{matched}}" class="matched-card">
+    <view class="matched-tag">开单码匹配成功</view>
+    <view class="event-name">{{matched.name}} · {{matched.dateText}}</view>
+    <view wx:if="{{matched.remark}}" class="muted remark">{{matched.remark}}</view>
+    <view class="between" style="margin-top:16rpx">
+      <text class="muted">余 {{matched.totalRemain}} 个名额</text>
+      <view class="book-btn" data-id="{{matched.id}}" bindtap="goBook">去预约 ›</view>
+    </view>
+  </view>
+
+  <view class="section-title">{{matched ? '其他开放档期' : '开放预约的档期'}}</view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="card empty">
+    <text class="em-icon">◷</text>
+    <view>暂时没有开放预约的场次</view>
+  </view>
+
+  <view class="card event-card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="event-name">{{item.name}}</view>
+      <view class="event-date">{{item.dateText}}</view>
+    </view>
+    <view wx:if="{{item.remark}}" class="muted remark">{{item.remark}}</view>
+    <view class="slots">
+      <view class="slot" wx:for="{{item.slots}}" wx:for-item="slot" wx:key="time">
+        {{slot.time}} <text class="slot-remain">余{{slot.remain}}</text>
+      </view>
+    </view>
+    <view class="between" style="margin-top:8rpx">
+      <text class="muted">共 {{item.slotCount}} 个时段 · 余 {{item.totalRemain}} 个名额</text>
+      <view class="book-btn" data-id="{{item.id}}" bindtap="goBook">去预约 ›</view>
+    </view>
+  </view>
+
+  <tab-bar current="home" role="coser" />
+</view>

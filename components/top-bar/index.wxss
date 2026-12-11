@@ -1,0 +1,72 @@
+/* 微信风格顶栏：白底、居中标题、左侧返回 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #ececec;
+  box-sizing: border-box;
+}
+.back {
+  width: 80rpx;
+  display: flex;
+  align-items: center;
+}
+.back-hover { opacity: 0.5; }
+.back-arrow {
+  font-size: 56rpx;
+  color: #191919;
+  line-height: 1;
+  margin-top: -8rpx;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #191919;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.right {
+  width: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.right-hover { opacity: 0.5; }
+.right-icon { font-size: 40rpx; color: #576b95; }
+
+/* 微信默认头像：灰底 + 白色人形 */
+.wx-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #d8d8d8;
+  position: relative;
+  overflow: hidden;
+}
+.wx-head {
+  position: absolute;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #fff;
+  top: 12rpx;
+  left: 18rpx;
+}
+.wx-body {
+  position: absolute;
+  width: 36rpx;
+  height: 22rpx;
+  border-radius: 18rpx 18rpx 0 0;
+  background: #fff;
+  bottom: 0;
+  left: 10rpx;
+}

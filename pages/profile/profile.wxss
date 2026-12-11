@@ -1,0 +1,89 @@
+/* 微信风格用户信息头部 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 40rpx 32rpx;
+  margin-bottom: 20rpx;
+}
+.wx-avatar.lg {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #d8d8d8;
+  position: relative;
+  overflow: hidden;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+.wx-avatar.lg .wx-head {
+  position: absolute;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #fff;
+  top: 26rpx;
+  left: 38rpx;
+}
+.wx-avatar.lg .wx-body {
+  position: absolute;
+  width: 78rpx;
+  height: 46rpx;
+  border-radius: 39rpx 39rpx 0 0;
+  background: #fff;
+  bottom: 0;
+  left: 21rpx;
+}
+.user-icon.photo-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #e8f8ee;
+  color: #07c160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+.user-info { flex: 1; }
+.user-name { font-size: 34rpx; font-weight: 500; color: #191919; }
+.user-sub { font-size: 24rpx; color: #888888; margin-top: 10rpx; }
+
+.info-row {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #ececec;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 30rpx; color: #191919; width: 190rpx; flex-shrink: 0; }
+.info-value { font-size: 30rpx; color: #888888; flex: 1; text-align: right; }
+.info-input { font-size: 30rpx; color: #191919; text-align: right; flex: 1; }
+.save-wrap { padding: 0 32rpx 20rpx; }
+.save-btn { background: #07c160 !important; color: #fff !important; font-size: 28rpx; }
+
+/* 微信列表 */
+.links { background: #fff; }
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid #ececec;
+  font-size: 30rpx;
+  color: #191919;
+}
+.link:last-child { border-bottom: none; }
+.logout {
+  width: 100%;
+  margin-top: 40rpx;
+  background: #fff !important;
+  color: #fa5151 !important;
+  border: none !important;
+  border-radius: 0;
+  height: 96rpx;
+  line-height: 96rpx;
+}

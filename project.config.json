@@ -1,0 +1,43 @@
+{
+  "description": "漫拍档 · 漫展摄影 / 妆娘档期与预约管理微信小程序",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "file",
+        "value": "PROTOTYPE.html"
+      },
+      {
+        "type": "file",
+        "value": "CODEX_BRIEF.md"
+      },
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "LICENSE"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "man-paidang",
+  "miniprogramRoot": "./"
+}
