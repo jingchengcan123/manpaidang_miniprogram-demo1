@@ -1,0 +1,387 @@
+/* 由 build.py 自动生成：app.wxss 原样转换（rpx -> px） */
+/* 漫拍档原型风格：浅灰底、白色圆角卡片、微信绿。单位由原型 px 按 1:2 转 rpx。 */
+:root {
+  --bg: #F7F7F9;
+  --card: #fff;
+  --line: #E8E8ED;
+  --green: #34C759;
+  --greenbg: #EAF8EE;
+  --ink: #111;
+  --body: #333;
+  --muted: #8A8A91;
+  --sky: #56B8F5;
+  --skybg: #EAF6FF;
+  --red: #E97878;
+  --redbg: #FFF0F0;
+  background: var(--bg);
+  color: var(--body);
+  font-size: 15.6px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.viewport {
+  flex: 1;
+  padding: 10.4px 22.88px 112.32px;
+  box-sizing: border-box;
+}
+.viewport.with-tab { padding-bottom: 93.6px; }
+
+.header { margin: 10.4px 0 29.12px; }
+.eyebrow { font-size: 13.52px; color: var(--muted); margin: 0 0 10.4px; }
+.title { font-size: 28.08px; letter-spacing: -0.52px; line-height: 1.2; color: var(--ink); font-weight: 650; }
+.sub { color: var(--muted); font-size: 13.52px; margin-top: 9.36px; line-height: 1.5; }
+.section { margin: 31.2px 0 12.48px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13.52px; }
+
+.card { background: var(--card); border-radius: 18.72px; padding: 18.72px; margin: 12.48px 0; }
+.press { transition: opacity .14s; }
+.press:active { opacity: .92; }
+.line { height: 0.52px; background: var(--line); margin: 14.56px 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10.4px; }
+.row.wrap { flex-wrap: wrap; }
+.name { font-size: 17.68px; font-weight: 600; color: var(--ink); }
+.small { font-size: 13.52px; color: var(--muted); line-height: 1.6; }
+.green { color: var(--green); font-weight: 600; }
+.code { letter-spacing: 2.08px; color: var(--green); font-weight: 700; }
+.copy-code { font-size: 11.44px; color: #9a9aa0; font-weight: 400; letter-spacing: 0; }
+.plan-edit-input { flex: 1; min-width: 0; font-size: 16.64px; font-weight: 600; color: var(--ink); }
+.plan-edit-link { color: #9a9aa0; font-weight: 600; }
+/* 套餐方案：左滑露出删除按钮 */
+.plan-swipe-wrap { position: relative; overflow: hidden; border-radius: 18.72px; margin-bottom: 10.4px; background: #fff; }
+/* 行本身必须是不透明白底，否则底下的删除按钮会透出来与文字重叠 */
+.plan-swipe-item { position: relative; z-index: 2; margin-bottom: 0; background: #fff; transition: transform .2s ease; }
+.plan-swipe-open { transform: translateX(-83.2px); }
+.plan-swipe-del { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 83.2px; display: flex; align-items: center; justify-content: center; background: #e97878; color: #fff; font-size: 14.56px; font-weight: 600; }
+/* 自定义问题上移 / 下移 */
+.q-sort { color: #6b6b72; font-size: 15.6px; font-weight: 600; }
+
+/* ---------- 线性图标系统（SVG data-uri，一看即懂） ---------- */
+.ico { display: block; background: center / contain no-repeat; }
+.ico-camera { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 7.5h3.1l1.7-2.1h5.4l1.7 2.1h3.1c.9 0 1.6.7 1.6 1.6v8.3c0 .9-.7 1.6-1.6 1.6H4.5c-.9 0-1.6-.7-1.6-1.6V9.1c0-.9.7-1.6 1.6-1.6z'/%3E%3Ccircle cx='12' cy='13' r='3.4'/%3E%3C/svg%3E"); }
+.ico-user { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858690' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='3.9'/%3E%3Cpath d='M5 20.4c1-4.3 3.7-6.3 7-6.3s6 2 7 6.3'/%3E%3C/svg%3E"); }
+.ico-user-a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='3.9'/%3E%3Cpath d='M5 20.4c1-4.3 3.7-6.3 7-6.3s6 2 7 6.3'/%3E%3C/svg%3E"); }
+.ico-calendar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5.4' width='16' height='14.6' rx='3'/%3E%3Cpath d='M8 3.4v3.6M16 3.4v3.6M4 10.6h16'/%3E%3C/svg%3E"); }
+.ico-doc { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.4' y='3.4' width='13.2' height='17.2' rx='2.6'/%3E%3Cpath d='M9 8.6h6M9 12.4h6M9 16.2h3.4'/%3E%3C/svg%3E"); }
+.ico-doc-t { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.4' y='3.4' width='13.2' height='17.2' rx='2.6'/%3E%3Cpath d='M9 8.6h6M9 12.4h6M9 16.2h3.4'/%3E%3C/svg%3E"); }
+.ico-stack { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4.4' width='16' height='6.6' rx='2.2'/%3E%3Crect x='4' y='13' width='16' height='6.6' rx='2.2'/%3E%3Ccircle cx='8' cy='7.7' r='1.1' fill='%2334C759' stroke='none'/%3E%3Ccircle cx='8' cy='16.3' r='1.1' fill='%2334C759' stroke='none'/%3E%3C/svg%3E"); }
+/* 化妆师：化妆刷（刷毛 + 金属箍 + 刷柄），与摄影相机同为绿色线性图标 */
+.ico-brush { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.2 3.4h7.6v4.8c0 1.8-1.7 3.2-3.8 3.2s-3.8-1.4-3.8-3.2V3.4z'/%3E%3Cpath d='M10.3 3.9v4.1M12 3.9v4.4M13.7 3.9v4.1'/%3E%3Cpath d='M8.2 8.4h7.6v2.3H8.2z'/%3E%3Cpath d='M10.2 10.7h3.6v8c0 1-.8 1.8-1.8 1.8s-1.8-.8-1.8-1.8v-8z'/%3E%3C/svg%3E"); }
+.ico-home { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.3L12 4.4l8 6.9'/%3E%3Cpath d='M6.4 10.4v9.2h11.2v-9.2'/%3E%3C/svg%3E"); }
+.ico-home-a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334C759' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.3L12 4.4l8 6.9'/%3E%3Cpath d='M6.4 10.4v9.2h11.2v-9.2'/%3E%3C/svg%3E"); }
+.icon { width: 43.68px; height: 43.68px; border-radius: 50%; background: #f0f0f2; color: #777; display: flex; align-items: center; justify-content: center; font-size: 19.76px; }
+
+.quick { display: flex; gap: 8.32px; overflow: auto; padding: 2.08px 0 8.32px; white-space: nowrap; }
+.pill, .choice { border: 0; background: #fff; color: #555; border-radius: 519.48px; padding: 11.44px 15.6px; font-size: 13.52px; }
+.choice { border: 0.52px solid var(--line); padding: 10.4px 16.64px; }
+.choice.active, .pill.active { background: var(--greenbg); color: #239342; border-color: transparent; }
+
+.field { margin: 22.88px 0; }
+.label { font-size: 13.52px; color: #666; margin-bottom: 4.16px; }
+.input {
+  width: 100%;
+  border: 0;
+  border-bottom: 0.52px solid #d9d9de;
+  background: transparent;
+  padding: 13.52px 0 12.48px;
+  font-size: 15.6px;
+  color: var(--ink);
+}
+.input:focus { border-color: var(--green); }
+textarea.input { min-height: 72.8px; width: 100%; }
+/* 预约须知默认留空，编辑框收窄，避免一进来就占一大块 */
+.notice-textarea { height: 49.92px; min-height: 49.92px; }
+.picker-value { color: var(--ink); }
+.picker-value.placeholder { color: #b2b2b7; }
+
+.tag { font-size: 11.44px; color: #299847; background: var(--greenbg); padding: 6.24px 9.36px; border-radius: 51.48px; flex: none; white-space: nowrap; }
+.tag.pending { color: var(--red); background: var(--redbg); }
+.tag.paid { color: #329bd8; background: var(--skybg); }
+
+.btn { border: 0; background: var(--green); color: #fff; border-radius: 14.56px; padding: 15.6px 18.72px; width: 100%; font-size: 15.6px; font-weight: 600; }
+.btn[disabled] { background: #d9d9dc; color: #fff; }
+.btn.secondary { background: #f0f0f2; color: #555; }
+.btn.danger { background: var(--redbg); color: var(--red); }
+.btnrow { display: flex; gap: 10.4px; }
+
+/* 表单输入框：统一四角圆角的浅灰底盒子，与排期表输入框风格一致 */
+.form-card .field { margin: 16.64px 0; }
+.form-card .box-input {
+  border: 0.52px solid var(--line);
+  border-radius: 9.36px;
+  background: #f7f8f9;
+  padding: 0 12.48px;
+  height: 45.76px;
+  min-height: 45.76px;
+  line-height: 45.76px;
+  box-sizing: border-box;
+  font-size: 14.56px;
+}
+.form-card .picker-value.box-input { color: var(--ink); }
+.form-card textarea.box-input,
+.form-card textarea.note-input {
+  height: 49.92px;
+  min-height: 49.92px;
+  line-height: 1.5;
+  padding: 10.4px 12.48px;
+}
+
+/* 套餐方案切换卡（套餐管理页顶部） */
+.plan-bar {
+  background: #f2f8f3;
+  border: 0.52px solid #d8efdd;
+  margin-top: 0;
+}
+.plan-bar .name { font-size: 17.68px; color: #239342; font-weight: 650; }
+
+.profile-row { display: flex; align-items: center; padding: 14.56px 0; border-bottom: 0.52px solid var(--line); gap: 12.48px; }
+.profile-row:last-child { border-bottom: none; }
+.profile-row .label { width: 79.04px; flex: none; margin: 0; color: #777; }
+.profile-row .value { flex: 1; text-align: right; }
+/* 预约页未选择的空值：灰色占位，避免看起来像已填 */
+.profile-row .value.value-empty { color: #b2b2b7; }
+.profile-row input { flex: 1; text-align: right; border: 0; background: none; font-size: 15.6px; outline: 0; color: var(--ink); }
+
+.price { background: #f2f8f3; border-radius: 18.72px; padding: 16.64px; }
+.price strong { color: var(--ink); font-size: 23.92px; }
+
+.income-summary { background: #fff; border: 0.52px solid var(--line); border-radius: 18.72px; padding: 18.72px; margin: 10.4px 0 18.72px; display: flex; align-items: center; justify-content: space-between; }
+.income-summary .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5.2px; }
+.income-summary strong { font-size: 26px; font-weight: 650; letter-spacing: -0.52px; color: #111; }
+.income-mark { flex: none; white-space: nowrap; font-size: 12.48px; color: #378e52; background: var(--greenbg); border-radius: 519.48px; padding: 7.28px 11.44px; }
+.income-value { color: #222; font-size: 15.6px; font-weight: 600; }
+
+/* 返回按钮：宽度只包住内容，只有胶囊本身可点；加按下反馈 */
+.back-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.2px;
+  align-self: flex-start;
+  border-radius: 519.48px;
+  background: #fff;
+  color: #444;
+  padding: 8.32px 13.52px 8.32px 10.4px;
+  margin: 4.16px 0 14.56px;
+  font-size: 14.56px;
+  font-weight: 500;
+  transition: opacity .14s, transform .14s;
+}
+.back-control:active { opacity: .7; transform: scale(.97); }
+
+/* 卡片圆角统一：快捷入口与各卡片四角同半径（18.72px） */
+.action-main, .action-card { border: 0.52px solid var(--line); background: #fff; color: var(--ink); border-radius: 18.72px; text-align: left; overflow: hidden; }
+.action-main { width: 100%; min-height: 97.76px; display: flex; align-items: center; gap: 14.56px; padding: 16.64px 18.72px; }
+.action-plus { width: 49.92px; height: 49.92px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--greenbg); color: #239342; font-size: 28.08px; font-weight: 400; }
+.action-copy { display: flex; flex-direction: column; gap: 6.24px; flex: 1; }
+/* 三个快捷入口标题统一字号与行高，避免「新建场次」在大加号旁显得偏小；字重略微调细 */
+.action-copy strong, .action-card strong { display: block; font-size: 17.68px; line-height: 1.4; font-weight: 600; }
+.action-copy small, .action-card small { font-size: 12.48px; line-height: 1.4; color: var(--muted); }
+.action-arrow { font-size: 21.84px; color: #9a9aa0; }
+/* 场次排期 + 套餐管理：等宽两列，用 grid 保证完全同宽同高 */
+.action-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 11.44px; margin-top: 11.44px; }
+.action-row .action-card { width: 100%; min-width: 0; }
+.action-card { min-height: 109.2px; padding: 14.56px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; box-sizing: border-box; }
+.action-wide { width: 100%; min-height: 68.64px; flex-direction: row; align-items: center; justify-content: flex-start; margin-top: 11.44px; }
+.action-icon { width: 35.36px; height: 35.36px; display: flex; align-items: center; justify-content: center; border-radius: 10.4px; background: #e7f5ec; }
+.action-icon .ico { width: 20.8px; height: 20.8px; }
+
+/* 套餐类型内的张数选项列表 */
+.count-row { display: flex; align-items: center; justify-content: space-between; padding: 11.44px 0; border-bottom: 0.52px solid var(--line); }
+.count-row:last-of-type { border-bottom: none; }
+.count-label { font-size: 15.6px; color: var(--ink); font-weight: 500; }
+.count-right { display: flex; align-items: center; gap: 14.56px; }
+.opt-price { font-size: 15.6px; color: var(--green); font-weight: 650; }
+.opt-edit { color: #576b95; }
+.add-choice { margin-top: 10.4px; display: inline-flex; align-self: flex-start; }
+.add-type { display: flex; justify-content: center; margin: 4.16px 0 6.24px; }
+.count-custom { margin-top: 14.56px; text-align: center; color: #239342; }
+.action-wide .action-body { display: flex; flex-direction: column; gap: 5.2px; flex: 1; }
+
+/* 场次卡片（参考稿：大标题 / 日期地点 / 分割线 / 开单码+待预约） */
+.session-card .name { font-size: 19.76px; font-weight: 650; }
+.session-card .meta { margin-top: 8.32px; }
+.session-card .bottom { display: flex; align-items: baseline; justify-content: space-between; }
+.session-card .bottom .code { font-size: 16.64px; letter-spacing: 1.56px; }
+.pend { color: #111; font-size: 16.64px; font-weight: 650; }
+
+/* 切换身份弹层行 */
+.switch-row { display: flex; align-items: center; gap: 13.52px; border: 0.52px solid var(--line); border-radius: 18.72px; padding: 14.56px 15.6px; margin-top: 10.4px; }
+.switch-row:first-of-type { margin-top: 0; }
+.switch-copy { display: flex; flex-direction: column; gap: 4.16px; }
+.switch-copy strong { font-size: 15.6px; font-weight: 600; color: var(--ink); }
+.switch-copy small { font-size: 12.48px; color: var(--muted); }
+
+.identity { padding: 29.12px 22.88px; text-align: center; }
+.role-avatar { width: 70.72px; height: 70.72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18.72px; }
+.role-avatar .ico { width: 37.44px; height: 37.44px; }
+.role-avatar.photographer { background: var(--greenbg); }
+.role-avatar.coser { background: var(--greenbg); }
+.role-chip { display: inline-block; font-size: 12.48px; color: #239342; background: var(--greenbg); border-radius: 519.48px; padding: 5.2px 14.56px; margin-top: 10.4px; }
+
+/* 问题与回答 */
+.q-card { padding: 15.6px 16.64px; }
+.q-ask { font-size: 15.6px; color: var(--ink); font-weight: 600; }
+/* 问题弹层标题行：标签与必填/选填切换垂直居中对齐，并与输入框拉开距离 */
+.q-head-row { margin-bottom: 11.44px; }
+.q-head-row .label { margin-bottom: 0; flex-shrink: 0; }
+.q-head-row .req-toggle { margin-left: auto; }
+/* 右侧紧凑必填/选填切换：柔和分段控件 */
+.req-toggle { display: flex; border: 0.52px solid #e6e7ea; border-radius: 519.48px; overflow: hidden; background: #f6f7f8; padding: 1.56px; }
+.req-opt { font-size: 12.48px; color: #7a7a7a; padding: 4.68px 15.6px; line-height: 1.4; border-radius: 519.48px; }
+.req-opt.active { background: var(--greenbg); color: #239342; font-weight: 600; }
+.req { color: #fa5151; margin-left: 2.08px; }
+.q-input { margin-top: 10.4px; border-bottom: 0.52px solid #d9d9de; padding: 8.32px 0; font-size: 15.6px; color: var(--ink); width: 100%; }
+.q-item { padding: 11.44px 0; border-bottom: 0.52px solid var(--line); }
+.q-item:last-of-type { border-bottom: none; }
+.q-text { font-size: 15.6px; color: var(--ink); font-weight: 500; }
+.q-img { width: 100%; border-radius: 8.32px; margin-top: 10.4px; display: block; }
+/* 问题弹层：输入框改为浅灰圆角盒，避免下划线与下方题型按钮挤在一起显得重复 */
+.q-edit-input {
+  border: 0.52px solid var(--line);
+  border-bottom: 0.52px solid var(--line);
+  border-radius: 9.36px;
+  background: #f7f8f9;
+  padding: 12.48px 12.48px;
+}
+/* 配图上传/重传：小号浅灰胶囊按钮，放在图片下方 */
+.q-img-btn { font-size: 12.48px; color: #666; background: #f0f0f2; border-radius: 519.48px; padding: 7.28px 14.56px; line-height: 1.4; }
+.ans-row { padding: 9.36px 0; border-bottom: 0.52px solid var(--line); }
+.ans-row:last-of-type { border-bottom: none; }
+.ans-q { font-size: 13.52px; color: var(--muted); }
+.ans-a { font-size: 15.6px; color: var(--ink); margin-top: 3.12px; }
+.scan-row { margin-top: 12.48px; font-size: 13.52px; color: #239342; background: var(--greenbg); border-radius: 8.32px; padding: 11.44px 14.56px; text-align: center; }
+.identity .strong { display: block; color: var(--ink); font-size: 18.72px; margin-bottom: 8.32px; }
+.identity .idesc { font-size: 13.52px; color: var(--muted); line-height: 1.6; }
+
+.center { text-align: center; padding-top: 72.8px; }
+.success { width: 70.72px; height: 70.72px; border: 2.08px solid var(--green); color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 31.2px; margin: 0 auto 20.8px; }
+.empty { text-align: center; color: var(--muted); padding: 37.44px 10.4px; }
+
+.grid2 { display: flex; flex-wrap: wrap; gap: 10.4px; }
+.slot { width: calc(50% - 5.2px); padding: 12.48px 8.32px; border: 0.52px solid var(--line); border-radius: 13.52px; text-align: center; font-size: 13.52px; background: #fff; color: #333; box-sizing: border-box; }
+.slot.disabled { color: #999; background: #f7f7f9; }
+.slot.active { border-color: var(--green); color: #239342; background: var(--greenbg); }
+
+.fab { position: fixed; right: 24.96px; bottom: 85.28px; width: 56.16px; height: 56.16px; border-radius: 50%; background: var(--green); color: #fff; font-size: 31.2px; display: flex; align-items: center; justify-content: center; z-index: 20; }
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; height: 70.72px; background: rgba(255,255,255,.94); display: flex; justify-content: space-around; align-items: center; padding-bottom: 6.24px; z-index: 30; border-top: 0.52px solid var(--line); }
+.tab { background: none; border: 0; color: #aaa; font-size: 11.44px; display: flex; flex-direction: column; gap: 4.16px; align-items: center; justify-content: center; min-width: 60.32px; }
+.tab .ico { width: 22.88px; height: 22.88px; }
+.tab.active { color: var(--green); }
+
+.sheetback { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 40; display: flex; align-items: flex-end; }
+.sheet { background: #fff; border-radius: 24.96px 24.96px 0 0; padding: 14.56px 22.88px 31.2px; width: 100%; max-height: 78vh; overflow: auto; box-sizing: border-box; }
+.handle { width: 39.52px; height: 4.16px; border-radius: 9.36px; background: #ddd; margin: 0 auto 18.72px; }
+.sheet h3 { color: var(--ink); font-size: 18.72px; margin: 0 0 18.72px; }
+
+.toast { position: fixed; top: 58.24px; left: 50%; transform: translateX(-50%); background: #fff; padding: 10.4px 16.64px; border-radius: 20.8px; color: #444; font-size: 13.52px; box-shadow: 0 2.08px 10.4px rgba(0,0,0,.08); z-index: 60; white-space: nowrap; }
+
+.photo-input { font-size: 12.48px; color: var(--green); font-weight: 600; }
+/* 预约须知配图：缩略图网格 + 右上角删除 */
+.notice-img-grid { display: flex; flex-wrap: wrap; gap: 8.32px; margin-top: 12.48px; }
+.notice-img-cell { position: relative; width: 83.2px; height: 83.2px; }
+.notice-img-thumb { width: 83.2px; height: 83.2px; border-radius: 8.32px; background: #f2f2f4; display: block; }
+.notice-img-del { position: absolute; top: -5.2px; right: -5.2px; width: 20.8px; height: 20.8px; line-height: 18.72px; text-align: center; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 15.6px; }
+.bottomspace { height: 18.72px; }
+.link { color: #576b95; }
+.err-bar { background: #fff; color: var(--red); padding: 10.4px 16.64px; font-size: 13.52px; margin-bottom: 10.4px; }
+.checkbox { width: 20.8px; height: 20.8px; border: 1.04px solid #c8c8c8; border-radius: 4.16px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13.52px; }
+.checkbox.checked { background: var(--green); border-color: var(--green); }
+.agree-row { display: flex; gap: 9.36px; align-items: center; margin: 15.6px 2.08px; }
+.offscreen-canvas { position: fixed; left: -9999px; top: -9999px; width: 1000px; height: 3000px; }
+.boot-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 31.2px; }
+
+/* 排期页：当前场次切换卡 / 弹层场次选择列表 */
+.schedule-switch { margin-top: 0; padding: 14.56px 16.64px; }
+.schedule-switch .name { font-size: 17.68px; }
+.session-pick { border: 0.52px solid var(--line); border-radius: 18.72px; padding: 13.52px 15.6px; margin-bottom: 10.4px; }
+.session-pick .name { font-size: 16.64px; }
+
+/* 订单状态 / CN 卡片 / 取消说明 */
+.tag.cancelled { color: #8a8a91; background: #f0f0f2; }
+.tag.balance { color: #239342; background: var(--greenbg); }
+.cn-card { padding: 14.56px 16.64px; margin-top: 0; }
+.cn-card .label { margin: 0; }
+.cn-card .input { margin-top: 3.12px; }
+.cancel-note { color: var(--red); }
+
+/* 订单服务类型标签：拍摄（蓝）/ 化妆（粉），Coser 端订单与场次卡片显示 */
+.svc-tag { font-size: 11.44px; padding: 5.2px 8.32px; border-radius: 51.48px; flex: none; white-space: nowrap; display: inline-block; vertical-align: middle; margin-right: 7.28px; }
+.svc-tag.photo { color: #329bd8; background: var(--skybg); }
+.svc-tag.makeup { color: #d1608f; background: #FFF0F6; }
+.svc-line { display: flex; align-items: center; flex-wrap: wrap; }
+/* coser 已取消订单左滑删除：删除按钮默认不渲染，只有滑到该行才露出 */
+.swipe-wrap { position: relative; overflow: hidden; border-radius: 18.72px; margin: 12.48px 0; }
+.swipe-del { position: absolute; top: 0; right: 0; bottom: 0; width: 83.2px; display: flex; align-items: center; justify-content: center; background: #e97878; color: #fff; font-size: 14.56px; font-weight: 600; z-index: 1; }
+.swipe-content { position: relative; z-index: 2; margin: 0; transition: transform .2s ease; background: var(--card); }
+.swipe-content.swiped { transform: translateX(-83.2px); }
+/* coser 订单卡片顶部直接显示漫展名称，下面紧接订单信息 */
+.order-session-name { font-size: 18.72px; font-weight: 650; color: #111; line-height: 1.35; margin-bottom: 8.32px; }
+/* 订单卡片里的「开单码 · CN」是次要信息：字号小于漫展名称 */
+.order-code-cn { font-size: 14.56px; font-weight: 600; color: var(--ink); }
+/* 多日场次订单页：DAY1 / DAY2 / DAY3 日期切换按钮 */
+.day-tabs { margin: 4.16px 0 10.4px; }
+
+/* 服务方排期表：时间 / CN / 角色名 / 张数构成 / 定金 / 尾款（金额仅摄影师与化妆师可见） */
+.sch-table .row { gap: 0; }
+.sch-head { padding-bottom: 10.4px; border-bottom: 0.52px solid var(--line); font-size: 11.44px; color: var(--muted); }
+.sch-line { padding: 12.48px 0; border-bottom: 0.52px solid var(--line); font-size: 11.44px; color: #333; }
+.sch-line:last-child { border-bottom: none; }
+.sch-c1, .sch-c2, .sch-c3, .sch-c4, .sch-c5, .sch-c6 { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 3.12px; box-sizing: border-box; }
+.sch-c1 { width: 20%; }
+.sch-c2 { width: 14%; }
+.sch-c3 { width: 17%; }
+/* 张数列承载「3单2双1三 / 6单普修，4单调色」这类长文本，加宽并允许换行 */
+.sch-c4 { width: 24%; white-space: normal; overflow: visible; word-break: break-all; font-size: 10.4px; line-height: 1.35; }
+.sch-c5 { width: 12.5%; }
+.sch-c6 { width: 12.5%; text-align: right; padding-right: 0; }
+
+/* 历史订单：折叠在当前订单最下方 */
+.history-head { display: flex; align-items: center; justify-content: space-between; margin: 27.04px 2.08px 6.24px; padding: 12.48px 14.56px; border-radius: 12.48px; background: #f0f0f2; font-size: 14.56px; color: #555; font-weight: 600; }
+.history-head .small { color: #8a8a91; font-weight: 400; }
+.history-card { opacity: .82; }
+
+/* 多天场次订单分组标题 / 取消弹层收入预览 */
+.day-head { margin: 20.8px 2.08px 6.24px; font-size: 13.52px; color: #239342; font-weight: 650; letter-spacing: 0.52px; }
+.income-preview { margin-top: 14.56px; padding: 12.48px 14.56px; border-radius: 12.48px; background: #f2f8f3; font-size: 14.56px; color: #333; }
+
+/* 张数 / 拍摄构成：自由文本 + 人数快捷标签 */
+.count-note-card .input { margin-top: 6.24px; }
+.count-tokens { display: flex; flex-wrap: wrap; gap: 6.24px; margin-top: 10.4px; }
+.count-tokens .choice { margin: 0; font-size: 12.48px; }
+.count-note-tip { margin-top: 9.36px; font-size: 12.48px; color: var(--muted); line-height: 1.6; }
+.count-note-card .label { margin: 0; }
+
+/* 可编辑排期表：固定列宽 + 横向滚动，避免窄屏把输入框挤到放不下字。
+   定金 / 尾款只放数字，列宽收窄；化妆师版本第 4 列是「妆面」。 */
+.sch-scroll { width: 100%; }
+.sch-editable { min-width: 691.6px; }
+.sch-editable .sch-c1 { width: 109.2px; text-align: center; }
+.sch-editable .sch-c2 { width: 109.2px; text-align: center; }
+.sch-editable .sch-c3 { width: 109.2px; text-align: center; }
+.sch-editable .sch-c4 { width: 145.6px; text-align: center; }
+.sch-editable .sch-c5 { width: 72.8px; text-align: center; }
+.sch-editable .sch-c6 { width: 72.8px; text-align: center; padding-right: 0; }
+.sch-editable .sch-head { padding-bottom: 12.48px; }
+.sch-editable .sch-line { align-items: center; padding: 15.6px 0; }
+/* 化妆师：定金 / 尾款列更窄，整体表格也缩短 */
+.sch-mua { min-width: 598px; }
+.sch-mua .sch-c1 { width: 109.2px; }
+.sch-mua .sch-c2 { width: 109.2px; }
+.sch-mua .sch-c3 { width: 109.2px; }
+.sch-mua .sch-c4 { width: 114.4px; }
+.sch-mua .sch-c5 { width: 62.4px; }
+.sch-mua .sch-c6 { width: 62.4px; }
+.sch-input { display: block; height: 37.44px; min-height: 37.44px; line-height: 37.44px; min-width: 0; box-sizing: border-box; padding: 0 7.28px; margin: 0 5.2px; border: 0.52px solid var(--line); border-radius: 7.28px; background: #f7f8f9; font-size: 12.48px; color: #222; text-align: center; white-space: nowrap; overflow: hidden; }
+.sch-ph { color: #b0b0b6; font-size: 11.44px; }
+.sch-time { color: #239342; font-size: 11.44px; font-weight: 600; }
+
+/* 长名字 / 长地点不撑破卡片：允许换行，避免把右侧标签挤出屏幕 */
+.row > .name { min-width: 0; overflow-wrap: anywhere; }
+.order-session-name { overflow-wrap: anywhere; }
+.svc-line { word-break: break-word; }
+
+/* 页面级样式沿用全局 app.wxss（原型风格），此处仅补充页面专属微调。 */

@@ -59,7 +59,7 @@
 
 截图内场次名、开单码、CN、价格均为**演示数据**。
 
-另附高保真页面速览：用浏览器直接打开 [`PROTOTYPE.html`](PROTOTYPE.html) 可查看全部 8 个界面（点击图片可放大）。
+高保真交互原型：打开 [`prototype/index.html`](prototype/index.html) 可交互体验全部页面；原版界面对照截图位于 [`prototype/screenshots/`](prototype/screenshots/)。
 
 ---
 
@@ -293,3 +293,4 @@ const cloud = createMiniProgramWorkBuddyCloud({
 ## 许可
 
 本仓库未附带开源许可证。如需公开复用，请自行补充 `LICENSE` 文件并明确授权范围。
+

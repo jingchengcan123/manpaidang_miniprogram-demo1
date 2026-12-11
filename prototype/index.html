@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>漫拍档 · 高保真交互原型（对齐最新版小程序）</title>
+<meta name="description" content="漫拍档小程序高保真交互原型：界面结构、组件样式、交互流程与原版一致。" />
+<link rel="stylesheet" href="wxss.css" />
+<link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+
+<div class="page">
+  <aside class="rail">
+    <header class="rail-head">
+      <div class="mark">漫</div>
+      <div>
+        <h1>漫拍档</h1>
+        <p>高保真交互原型 · 对齐最新版</p>
+      </div>
+    </header>
+
+    <nav class="rail-nav" id="railNav"></nav>
+
+    <div class="rail-foot">
+      <p>界面结构、样式与图标来自小程序源码；数据为演示数据。左侧可直达各页面，页面内按真实流程操作。</p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="phone">
+      <div class="island"></div>
+      <div id="app"></div>
+    </div>
+    <p class="stage-hint">在手机里操作，流程与小程序一致</p>
+  </main>
+</div>
+
+<script src="template.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
